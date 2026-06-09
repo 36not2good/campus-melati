@@ -183,6 +183,12 @@ function showPage(page, element) {
             `;
             break;
 
+        case "mission":
+
+            loadMission();
+
+            return;
+
         case "profil":
 
             content = `
@@ -266,4 +272,141 @@ async function loadSchedule() {
 
     document.getElementById("content")
         .innerHTML = html;
+}
+
+function loadMission() {
+
+    let missions =
+        JSON.parse(
+            localStorage.getItem("missions")
+        );
+
+    if (!missions) {
+
+        missions = [
+
+            {
+                nama: "Mengerjakan Tugas Basis Data",
+                done: false
+            },
+
+            {
+                nama: "Membuat Proposal UAS",
+                done: false
+            },
+
+            {
+                nama: "Presentasi Sistem Informasi",
+                done: false
+            }
+
+        ];
+
+        localStorage.setItem(
+            "missions",
+            JSON.stringify(missions)
+        );
+    }
+
+    const selesai =
+        missions.filter(
+            m => m.done
+        ).length;
+
+    const persen =
+        Math.round(
+            (selesai / missions.length) * 100
+        );
+
+    let html = `
+
+        <div class="header">
+
+            <h2>🎯 Mission Board</h2>
+
+            <p>
+                Progress Akademik Mahasiswa
+            </p>
+
+        </div>
+
+        <div style="padding:20px">
+
+            <div class="progress-box">
+
+                <h3>
+                    Progress ${persen}%
+                </h3>
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill"
+                        style="width:${persen}%">
+                    </div>
+
+                </div>
+
+            </div>
+
+    `;
+
+    missions.forEach((mission, index) => {
+
+        html += `
+
+            <div
+                class="feature-card mission-card">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+
+                        ${mission.done
+                            ? "checked"
+                            : ""}
+
+                        onchange="
+                            toggleMission(
+                                ${index}
+                            )
+                        "
+                    >
+
+                    ${mission.nama}
+
+                </label>
+
+            </div>
+
+        `;
+    });
+
+    html += `
+
+        </div>
+
+    `;
+
+    document.getElementById("content")
+        .innerHTML = html;
+}
+
+function toggleMission(index) {
+
+    let missions =
+        JSON.parse(
+            localStorage.getItem("missions")
+        );
+
+    missions[index].done =
+        !missions[index].done;
+
+    localStorage.setItem(
+        "missions",
+        JSON.stringify(missions)
+    );
+
+    loadMission();
 }
