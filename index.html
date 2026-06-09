@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Smart Campus</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Splash -->
+    <div id="splash">
+        <h1>🎓</h1>
+        <h2>My Smart Campus</h2>
+    </div>
+
+    <!-- Login -->
+    <div id="login-page" class="hidden">
+
+        <div class="card">
+
+            <h2>Login Mahasiswa</h2>
+
+            <input type="text" id="nama" placeholder="Masukkan Nama">
+
+            <input type="password" id="password" placeholder="Password">
+
+            <button onclick="login()">
+                Masuk
+            </button>
+            <p class="demo-info">
+                Demo Password: <strong>campus123</strong>
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Dashboard -->
+    <div id="app" class="hidden">
+
+        <div id="content"></div>
+
+        <div class="bottom-nav">
+
+            <button onclick="showPage('dashboard', this)" class="active">
+                Dashboard
+            </button>
+
+            <button onclick="showPage('jadwal', this)">
+                Jadwal
+            </button>
+
+            <button onclick="showPage('tugas', this)">
+                Tugas
+            </button>
+
+            <button onclick="showPage('notif', this)">
+                Notif
+            </button>
+
+            <button onclick="showPage('profil', this)">
+                Profil
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

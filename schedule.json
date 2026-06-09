@@ -1,0 +1,32 @@
+[
+    {
+        "hari": "Senin",
+        "mataKuliah": "Pemrograman Web Mobile",
+        "jam": "08:00 - 10:00",
+        "ruangan": "Lab Komputer 1"
+    },
+    {
+        "hari": "Selasa",
+        "mataKuliah": "Basis Data",
+        "jam": "10:00 - 12:00",
+        "ruangan": "A201"
+    },
+    {
+        "hari": "Rabu",
+        "mataKuliah": "Analisis Sistem Informasi",
+        "jam": "13:00 - 15:00",
+        "ruangan": "B105"
+    },
+    {
+        "hari": "Kamis",
+        "mataKuliah": "UI/UX Design",
+        "jam": "09:00 - 11:00",
+        "ruangan": "Lab Multimedia"
+    },
+    {
+        "hari": "Jumat",
+        "mataKuliah": "Pemrograman Web",
+        "jam": "08:00 - 10:00",
+        "ruangan": "Lab Komputer 2"
+    }
+]

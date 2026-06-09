@@ -1,0 +1,370 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes zoomIn{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   SPLASH
+========================= */
+
+#splash{
+    height:100vh;
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+#splash h1{
+    font-size:80px;
+    animation:zoomIn .8s ease;
+}
+
+#splash h2{
+    margin-top:10px;
+    animation:zoomIn 1.2s ease;
+}
+
+/* =========================
+   UTILITY
+========================= */
+
+.hidden{
+    display:none;
+}
+
+/* =========================
+   LOGIN
+========================= */
+
+#login-page{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:400px;
+
+    background:rgba(255,255,255,.92);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:28px;
+
+    padding:30px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.08);
+
+    animation:fadeUp .7s ease;
+}
+
+.card h2{
+    text-align:center;
+    color:#1e3a8a;
+    margin-bottom:25px;
+}
+
+.card input{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+
+    border:none;
+
+    background:#f8fafc;
+
+    border-radius:14px;
+
+    font-size:15px;
+
+    transition:.3s;
+}
+
+.card input:focus{
+    outline:none;
+
+    background:white;
+
+    box-shadow:
+    0 0 0 4px rgba(37,99,235,.15);
+}
+
+.card button{
+    width:100%;
+    padding:15px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.card button:hover{
+    transform:translateY(-3px);
+}
+
+.card button:active{
+    transform:scale(.98);
+}
+
+/* =========================
+   APP
+========================= */
+
+#app{
+    min-height:100vh;
+    padding-bottom:90px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    color:white;
+
+    padding:30px 20px;
+
+    border-radius:0 0 28px 28px;
+
+    animation:fadeUp .7s ease;
+}
+
+.header h2{
+    font-size:24px;
+}
+
+.header p{
+    margin-top:6px;
+    opacity:.9;
+}
+
+/* =========================
+   DASHBOARD CARDS
+========================= */
+
+.card-grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:15px;
+
+    padding:20px;
+}
+
+.feature-card{
+    background:white;
+
+    border-radius:22px;
+
+    padding:25px 15px;
+
+    text-align:center;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,.05);
+
+    transition:.3s;
+
+    animation:fadeUp .7s ease;
+}
+
+.feature-card:hover{
+    transform:translateY(-6px);
+
+    box-shadow:
+    0 15px 25px rgba(37,99,235,.15);
+}
+
+.feature-card h3{
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.feature-card p{
+    font-weight:600;
+    color:#334155;
+}
+
+/* =========================
+   BOTTOM NAV
+========================= */
+
+.bottom-nav{
+    position:fixed;
+
+    bottom:0;
+    left:0;
+
+    width:100%;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:space-around;
+
+    padding:15px 0;
+
+    border-radius:24px 24px 0 0;
+
+    box-shadow:
+    0 -5px 20px rgba(0,0,0,.08);
+}
+
+.bottom-nav button{
+    background:none;
+    border:none;
+
+    color:#64748b;
+
+    font-size:13px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.bottom-nav button:hover{
+    color:#2563eb;
+    transform:translateY(-2px);
+}
+
+.bottom-nav button.active{
+    color:#2563eb;
+    font-weight:700;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:480px){
+
+    .header h2{
+        font-size:20px;
+    }
+
+    .card{
+        padding:25px;
+    }
+
+    .card-grid{
+        gap:12px;
+    }
+
+    .feature-card{
+        padding:20px 10px;
+    }
+
+    .feature-card h3{
+        font-size:28px;
+    }
+}
+
+.demo-info{
+    text-align:center;
+    margin-top:15px;
+    color:#64748b;
+    font-size:14px;
+}
+
+.demo-info strong{
+    color:#2563eb;
+}
+
+.schedule-card{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    margin-bottom:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+}
+
+.schedule-card.today{
+    border-left:8px solid #2563eb;
+    background:#eff6ff;
+}
+
+.schedule-card h3{
+    color:#1e3a8a;
+    margin-bottom:8px;
+}
+
+.badge-today{
+    display:inline-block;
+    background:#2563eb;
+    color:white;
+    padding:4px 10px;
+    border-radius:999px;
+    font-size:12px;
+    margin-bottom:10px;
+}
